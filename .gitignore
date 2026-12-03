@@ -1,0 +1,7 @@
+node_modules/
+data/raw/*.laz
+data/raw/*.zip
+data/raw/lls/
+data/grid_*.f32
+# náhľady sa dajú znova vyrobiť nástrojmi v tools/
+data/preview/

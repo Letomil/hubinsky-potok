@@ -1,0 +1,31 @@
+{
+ "source": "Mračno bodov 2.0 LLS, ÚGKK SR (CC BY 4.0), sken 12. 3. 2023, S-JTSK (JTSK03) + Bpv",
+ "crs": "EPSG:5514",
+ "x0": -512087,
+ "y0": -1233957,
+ "cell": 0.5,
+ "w": 1181,
+ "h": 1392,
+ "order": "riadky od juhu (y0) na sever, stĺpce od západu (x0)",
+ "layers": [
+  "ground",
+  "chm",
+  "under",
+  "canopy",
+  "build"
+ ],
+ "under_m": [
+  0.5,
+  4
+ ],
+ "points": 17720230,
+ "classes": {
+  "1": 163931,
+  "2": 12437560,
+  "3": 281494,
+  "4": 927561,
+  "5": 3366079,
+  "6": 543438,
+  "9": 167
+ }
+}

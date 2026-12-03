@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Údolie Hubinského potoka – prehliadačka terénu</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/proj4@2.12.1/dist/proj4.js"></script>
+</head>
+<body>
+  <div id="map"></div>
+
+  <aside id="panel">
+    <header>
+      <h1>Údolie Hubinského potoka</h1>
+      <p class="sub">Úsek 2,0–2,8 km · letecké skenovanie 3/2023</p>
+      <button id="togglePanel" title="Skryť panel">‹</button>
+    </header>
+
+    <section>
+      <h2>Podklad</h2>
+      <label><input type="radio" name="base" value="orto" checked> Ortofoto</label>
+      <label><input type="radio" name="base" value="mapa"> Mapa ZBGIS</label>
+      <label><input type="radio" name="base" value="ziadny"> Bez podkladu</label>
+    </section>
+
+    <section>
+      <h2>Vrstvy z laserového skenovania</h2>
+      <div id="layers"></div>
+    </section>
+
+    <section>
+      <h2>Na mape</h2>
+      <label><input type="checkbox" data-vec="koryto" checked> Dno koryta, kilometre</label>
+      <label><input type="checkbox" data-vec="stupne" checked> Stupne v koryte (hate?) <span class="sw dot"></span></label>
+      <label><input type="checkbox" data-vec="stromy" checked> Stromy, koruna podľa veľkosti</label>
+      <div class="legend" id="treeLegend"></div>
+    </section>
+
+    <section>
+      <h2>Nástroje</h2>
+      <p class="hint"><b>Klik do mapy</b> ukáže výšky na mieste a priečny rez údolím cez najbližší bod potoka.</p>
+      <button id="profileBtn">Zmerať trasu a jej sklon</button>
+      <p class="hint" id="profileHint" hidden>Klikaj body trasy. <b>Dvojklik</b> alebo Enter ukončí, Esc zruší.</p>
+    </section>
+
+    <section id="info" hidden>
+      <h2>Vybrané miesto</h2>
+      <dl id="infoList"></dl>
+    </section>
+
+    <footer>
+      Ortofoto, mapa a LLS © ÚGKK SR (CC BY 4.0). Cesty © prispievatelia OpenStreetMap. Stromy a koryto sú odvodené automaticky, overiť v teréne.
+    </footer>
+  </aside>
+
+  <section id="chart" hidden>
+    <header>
+      <h2 id="chartTitle"></h2>
+      <div class="chartTools">
+        <label>Prevýšenie <select id="exag"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label>
+        <button id="chartClose" title="Zavrieť">×</button>
+      </div>
+    </header>
+    <div id="chartStats"></div>
+    <div id="chartSvg"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
