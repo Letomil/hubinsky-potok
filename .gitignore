@@ -5,3 +5,5 @@ data/raw/lls/
 data/grid_*.f32
 # náhľady sa dajú znova vyrobiť nástrojmi v tools/
 data/preview/
+# vlastníci, rokovania a pracovné fotky: nikdy do verejného repozitára
+sukromne/

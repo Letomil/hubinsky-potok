@@ -40,6 +40,17 @@ Mapa v prehliadači na pochopenie terénu a porastu. Spustenie: `node tools/serv
 
 Dáta pre ňu vyrába `tools/web_data.mjs` (spustiť po `lls_grid.mjs` a `trees_under.mjs`).
 
+## Fotenie v teréne (`foto/`)
+
+Stránka pre mobil: https://letomil.github.io/hubinsky-potok/foto/
+
+- Poloha fotky: GPS telefónu pri fotení na stránke, inak EXIF, inak ručne ťuknutím do mapy. Špendlík sa dá potiahnuť. Android pri výbere z galérie polohu z EXIF často odstráni.
+- Fotka sa najprv uloží v telefóne (IndexedDB), zmaže sa odtiaľ až po overenom nahratí na Disk. Bez signálu sa dá fotiť, stránku však treba otvoriť ešte so signálom.
+- Disk: priečinok „Hubinský potok – fotky“ na účte, ktorý sa prihlási. Oprávnenie `drive.file`, stránka vidí len súbory, ktoré sama vytvorila. Každý účet má vlastné fotky.
+- Údaje fotky (čas, poloha, presnosť, zdroj polohy, smer, druh, poznámka) sú ako JSON v popise súboru na Disku.
+- Skúšanie bez Disku: `node tools/serve.mjs` a http://localhost:8091/foto/?demo
+- Fotky ani údaje o vlastníkoch do repozitára nepatria (`sukromne/` je v .gitignore).
+
 ## Postup
 
 - [x] Línia potoka (OSM) a prehľadná mapa s kilometrami
